@@ -16,11 +16,11 @@ header{padding:20px 64px;border-bottom:1px solid var(--line)}
 main{flex:1;display:flex;align-items:center;justify-content:center;padding:64px 20px}
 .card{max-width:560px;text-align:center}
 .ok{width:72px;height:72px;margin:0 auto;border-radius:999px;background:#2563eb;display:flex;align-items:center;justify-content:center}
-h1{margin:28px 0 0;font:600 44px/50px 'Inter Tight',sans-serif;letter-spacing:-.02em}
-p{margin:16px 0 0;color:var(--ink2);font-size:18px;line-height:28px}
-.steps{margin:32px 0 0;padding:0;list-style:none;text-align:left;border-top:1px solid var(--line)}
-.steps li{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
-.steps b{color:var(--accent);font-size:14px;min-width:24px}
+h1{text-wrap:balance;margin:28px 0 0;font:600 44px/50px 'Inter Tight',sans-serif;letter-spacing:-.02em}
+p{margin:16px 0 0;color:var(--ink2);font-size:18px;line-height:28px;text-wrap:balance}
+.steps{margin:32px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.steps li{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 0;text-wrap:balance;border-bottom:1px solid var(--line);color:var(--ink2)}
+.steps b{color:var(--accent);font-size:14px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px}
 a.b{text-decoration:none;font-weight:600;font-size:15px;padding:16px 28px;border-radius:999px}
 .p{background:#2563eb;color:#fff}.o{border:1px solid var(--line2);color:var(--ink)}
