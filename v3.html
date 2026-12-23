@@ -18,6 +18,11 @@ body{margin:0;background:#06080b}
 .th.light .logo{filter:invert(1)}
 .theme-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--ink);cursor:pointer;padding:0}
 .theme-btn:hover{border-color:var(--ink2)}
+header a{white-space:nowrap}
+@media (min-width:1568px){header,footer{padding-left:calc((100vw - 1440px) / 2) !important;padding-right:calc((100vw - 1440px) / 2) !important}}
+@media (min-width:1921px){.cap{max-width:1920px;margin-left:auto !important;margin-right:auto !important;-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}.ka-list{right:7% !important}}
+@media (max-width:980px){header nav{display:none !important}}
+@media (max-width:420px){header a[href="#forma"]{white-space:normal}}
 
 a{color:var(--ink)}a:hover{color:var(--ink2)}
 .btn-p:hover{background:#1d4ed8 !important}
@@ -54,7 +59,7 @@ details summary::-webkit-details-marker{display:none}
 </header>
 
 <section class="pad" style="padding:96px 64px 0;text-align:center;display:flex;flex-direction:column;align-items:center">
-<h1 class="h1" style="margin: 0; font-family: 'Inter Tight',sans-serif; font-weight: 600; font-size: 72px; line-height: 76px; letter-spacing: -0.03em; max-width: 900px; width: 712px; text-align: center">Kanalizācija mājai<br>ārpus pilsētas</h1>
+<h1 class="h1" style="margin: 0; font-family: 'Inter Tight',sans-serif; font-weight: 600; font-size: 72px; line-height: 76px; letter-spacing: -0.03em; max-width: 100%; width: 712px; text-align: center">Kanalizācija mājai<br>ārpus pilsētas</h1>
 <p style="margin:24px 0 0;font-size:18px;line-height:28px;color:var(--ink2);max-width:560px">Viens komplekts par vienu cenu: iekārta, caurules un piegāde. Pagalmā redzami tikai vāki.</p>
 <p style="margin:24px 0 0;font-size:16px;color:var(--ink2)"><span style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:30px;color:var(--ink);margin-right:8px">no 2 600 €</span>ar PVN</p>
 <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px">
@@ -63,7 +68,7 @@ details summary::-webkit-details-marker{display:none}
 </div>
 <p style="margin:16px 0 0;font-size:14px;color:var(--muted)">2026. gada cena, ja līgumu noslēdz līdz 31. janvārim.</p>
 </section>
-<div style="position:relative;width:100%;margin-top:40px">
+<div class="cap" style="position:relative;width:100%;margin-top:40px">
 <img class="hero-d" src="v3-img/hero.webp" alt="Vakara dārzs griezumā: zālienā redzams tikai vāks, zem zemes VIRTE iekārta (AI vizualizācija)" style="display:block;width:100%;height:auto">
 <img class="hero-l" loading="lazy" src="v3-img/hero-diena.webp" alt="Dārzs dienā griezumā: zālienā redzams tikai vāks, zem zemes VIRTE iekārta (AI vizualizācija)" style="width:100%;height:auto">
 <div style="position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(var(--bg),var(--bg0))"></div>
@@ -76,7 +81,8 @@ details summary::-webkit-details-marker{display:none}
 <div class="two" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:48px auto 0;max-width:1100px">
 <sc-for list="{{kits}}" as="k" hint-placeholder-count="2">
 <div style="display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--surface);border-radius:24px;padding:16px 16px 40px">
-<img loading="lazy" src="{{k.img}}" alt="{{k.alt}}" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:16px">
+<img class="hero-d" loading="lazy" src="{{k.img}}" alt="{{k.alt}}" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:16px">
+<img class="hero-l" loading="lazy" src="{{k.imgL}}" alt="{{k.alt}}" style="width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:16px">
 <p style="margin:24px 0 0;font-size:14px;color:var(--muted)">{{k.people}}</p>
 <h3 style="margin:4px 0 0;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:22px;line-height:28px">{{k.name}}</h3>
 <p style="margin:12px 0 0;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:30px;line-height:36px">{{k.price}} <span style="font-family:'Inter',sans-serif;font-weight:400;font-size:14px;color:var(--muted)">ar PVN</span></p>
@@ -122,7 +128,7 @@ details summary::-webkit-details-marker{display:none}
 </div>
 </section>
 
-<div style="position:relative;width:100%;margin-top:128px">
+<div class="cap" style="position:relative;width:100%;margin-top:128px">
 <img loading="lazy" src="v3-img/rinda.webp" alt="VIRTE iekārtas rindā pirms piegādes" style="display:block;width:100%;height:520px;object-fit:cover">
 <div style="position:absolute;left:0;right:0;top:0;height:35%;background:linear-gradient(var(--bg),var(--bg0))"></div>
 <div style="position:absolute;left:0;right:0;bottom:0;height:35%;background:linear-gradient(var(--bg0),var(--bg))"></div>
@@ -132,7 +138,7 @@ details summary::-webkit-details-marker{display:none}
 <section id="ka" style="padding:128px 0 64px;margin-top:0;background:var(--bg)">
 <h2 style="margin:0 auto;text-align:center;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:36px;line-height:42px;letter-spacing:-0.02em;padding:0 20px">Kā darbojas bioloģiskā iekārta</h2>
 <p style="margin:16px auto 0;text-align:center;color:var(--ink2);max-width:560px;padding:0 20px">Pieci soļi no mājas kanalizācijas līdz tīram ūdenim. Uzspiediet uz soļa vai punkta uz iekārtas.</p>
-<div class="ka-wrap" style="position:relative;width:100%;margin-top:40px;background:var(--bg)">
+<div class="ka-wrap cap" style="position:relative;width:100%;margin-top:40px;background:var(--bg)">
 <div class="ka-img" style="position:relative;width:100%">
 <img class="hero-d" loading="lazy" src="v3-img/ka-wide2.webp" alt="VIRTE bioloģiskā attīrīšanas iekārta griezumā ar kompresoru" style="display:block;width:100%;height:auto">
 <img class="hero-l" loading="lazy" src="v3-img/ka-wide-light.webp" alt="VIRTE bioloģiskā attīrīšanas iekārta griezumā ar kompresoru" style="width:100%;height:auto">
@@ -328,8 +334,8 @@ class Component extends DCLogic {
       hint: (this.state.tried && !ok) ? 'Ieraksti tālruni un atzīmē piekrišanu.' : 'Tas vēl nav pasūtījums.',
       errColor: (this.state.tried && !ok) ? '#f87171' : 'var(--muted)',
       kits: [
-        { name: 'BioVRT-3N komplekts', short: 'BioVRT-3N', people: '2–4 cilvēkiem', price: '2 600 €', alt: 'BioVRT-3N iekārta', img: 'v3-img/t2.webp', open: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ open: true, st: 0, sent: false, tried: false }); } },
-        { name: 'BioVRT-5N komplekts', short: 'BioVRT-5N', people: '4–6 cilvēkiem', price: '3 090 €', alt: 'BioVRT-5N iekārta', img: 'v3-img/t3.webp', open: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ open: true, st: 0, sent: false, tried: false }); } }
+        { name: 'BioVRT-3N komplekts', short: 'BioVRT-3N', people: '2–4 cilvēkiem', price: '2 600 €', alt: 'BioVRT-3N iekārta', img: 'v3-img/t2.webp', imgL: 'v3-img/t2-light.webp', open: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ open: true, st: 0, sent: false, tried: false }); } },
+        { name: 'BioVRT-5N komplekts', short: 'BioVRT-5N', people: '4–6 cilvēkiem', price: '3 090 €', alt: 'BioVRT-5N iekārta', img: 'v3-img/t3.webp', imgL: 'v3-img/t3-light.webp', open: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ open: true, st: 0, sent: false, tried: false }); } }
       ],
       facts: [
         { t: 'Ūdens izplūst tīrs un bez smakas', ic: "display:block;flex:none;width:28px;height:28px;background:#2563eb;-webkit-mask:url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%202.7s6%206.3%206%2010.8a6%206%200%200%201-12%200C6%209%2012%202.7%2012%202.7z%27%2F%3E%3Cpath%20d%3D%27M9.5%2014.5a2.5%202.5%200%200%200%202.5%202.5%27%2F%3E%3C%2Fsvg%3E) center/contain no-repeat;mask:url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%202.7s6%206.3%206%2010.8a6%206%200%200%201-12%200C6%209%2012%202.7%2012%202.7z%27%2F%3E%3Cpath%20d%3D%27M9.5%2014.5a2.5%202.5%200%200%200%202.5%202.5%27%2F%3E%3C%2Fsvg%3E) center/contain no-repeat", d: 'Attīra notekūdeņus līdz 95%. Attīrīto ūdeni var izmantot kā tehnisko ūdeni.' },
