@@ -51,6 +51,7 @@ details summary::-webkit-details-marker{display:none}
 .offer-in{animation:offer .35s ease-out both}
 @media (prefers-reduced-motion:reduce){.offer-in{animation:none}}
 @media (max-width:980px){.h1{height:auto !important}}
+@media (max-width:760px){.sec{padding-top:56px !important}.rinda{height:260px !important}.ats{flex-direction:column;align-items:stretch !important;gap:0 !important;padding:12px !important}.ats-tag{left:22px !important;top:22px !important}.ats-img{width:100% !important;height:200px !important}.ats-tx{padding:20px 8px 8px !important}.ats blockquote{font-size:22px !important;line-height:29px !important}}
 </style>
 
 <style>html{scroll-behavior:smooth}img{max-width:100%}</style>
@@ -78,6 +79,7 @@ details summary::-webkit-details-marker{display:none}
 <h1 class="h1" style="margin: 0; font-family: 'Inter Tight',sans-serif; font-weight: 600; font-size: 64px; line-height: 64px; letter-spacing: -0.03em; max-width: 100%; width: 995px; text-align: center; text-wrap: balance; height: 133px">Izdevīgākie kanalizācijas komplekti mājai&nbsp;</h1>
 
 <p style="margin:16px 0 0;font-size:18px;line-height:28px;color:var(--ink2);max-width:760px;text-wrap:balance">Bezmaksas piegāde pa visu Latviju, atmaksa 100&nbsp;€ par katru kavēto nedēļu.</p>
+<p style="margin:12px 0 0;font-size:16px;line-height:24px;color:var(--muted)"><strong style="font-weight:600;color:var(--ink)">No 2&nbsp;600&nbsp;€</strong> ar PVN, līdz 31.&nbsp;janvārim</p>
 <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px">
 <a class="btn-p" href="#forma" onClick="{{openForm}}" style="text-decoration:none;background:#2563eb;color:#ffffff;font-weight:600;font-size:15px;padding:12px 24px;border-radius:999px">Rezervēt komplektu</a>
 </div>
@@ -92,7 +94,7 @@ details summary::-webkit-details-marker{display:none}
 </div>
 
 <div>
-<section id="komplekti" class="pad" style="padding:128px 64px 0">
+<section id="komplekti" class="pad sec" style="padding:80px 64px 0">
 <h2 style="margin:0 auto;text-align:center;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:36px;line-height:42px;letter-spacing:-0.02em;max-width:720px">Viss kanalizācijai vienā komplektā</h2>
 <div class="two" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;max-width:1100px;margin:48px auto 0;align-items:center">
 <div><img class="hero-d" loading="lazy" src="v3-img/kompl.webp" alt="VIRTE komplekts: iekārta, nosēdaka, caurules un ventilācija" width="1200" height="674" style="display:block;width:100%;height:auto;border-radius:24px"><img class="hero-l" loading="lazy" src="v3-img/kompl-light.webp" alt="VIRTE komplekts: iekārta, nosēdaka, caurules un ventilācija" width="1200" height="674" style="width:100%;height:auto;border-radius:24px"></div>
@@ -110,7 +112,7 @@ details summary::-webkit-details-marker{display:none}
 
 </div>
 </div>
-<div class="two" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:48px auto 0;max-width:1100px">
+<div id="kartes" class="two" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:32px auto 0;max-width:1100px">
 <sc-for list="{{kits}}" as="k" hint-placeholder-count="2">
 <div style="display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--surface);border-radius:24px;padding:16px 16px 40px">
 <img class="hero-d" loading="lazy" src="{{k.img}}" alt="{{k.alt}}" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:16px">
@@ -118,13 +120,14 @@ details summary::-webkit-details-marker{display:none}
 <p style="margin:24px 0 0;font-size:14px;color:var(--muted)">{{k.people}}</p>
 <h3 style="margin:4px 0 0;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:22px;line-height:28px">{{k.name}}</h3>
 <p style="margin:12px 0 0;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:30px;line-height:36px">{{k.price}} <span style="font-family:'Inter',sans-serif;font-weight:400;font-size:14px;color:var(--muted)">ar PVN</span></p>
+<p style="margin:12px 0 0;font-size:15px;line-height:22px;color:var(--ink2)">{{k.size}}</p>
 <a class="btn-p" href="#forma" onClick="{{k.open}}" style="text-decoration:none;margin-top:24px;background:#2563eb;color:#ffffff;font-weight:600;font-size:15px;padding:14px 26px;border-radius:999px">Rezervēt {{k.short}}</a>
 </div>
 </sc-for>
 </div>
 </section>
 
-<section class="pad" style="padding:128px 64px 0">
+<section class="pad sec" style="padding:80px 64px 0">
 <div class="two" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;max-width:1240px;margin:0 auto;align-items:center">
 <div class="bleed-l" style="position:relative;width:100%">
 <img loading="lazy" src="v3-img/pagalms2.webp" alt="VIRTE iekārta pagalmā: zālienā redzami tikai vāki" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover">
@@ -135,7 +138,7 @@ details summary::-webkit-details-marker{display:none}
 <h2 style="margin:0;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:36px;line-height:42px;letter-spacing:-0.02em">Iekārta, kas nav jāpiebaro</h2>
 <div style="margin-top:32px;border-top:1px solid var(--line)">
 <sc-for list="{{facts}}" as="f" hint-placeholder-count="4">
-<div style="display:flex;gap:18px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--line)">
+<div style="display:flex;gap:18px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)">
 <span aria-hidden="true" style="{{f.ic}}"></span>
 <div>
 <h3 style="margin:0;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:20px;line-height:26px">{{f.t}}</h3>
@@ -148,8 +151,8 @@ details summary::-webkit-details-marker{display:none}
 </div>
 </section>
 
-<div class="cap" style="position:relative;width:100%;margin-top:128px">
-<img loading="lazy" src="v3-img/rinda.webp" alt="VIRTE iekārtas rindā pirms piegādes" style="display:block;width:100%;height:520px;object-fit:cover">
+<div class="cap" style="position:relative;width:100%;margin-top:64px">
+<img loading="lazy" src="v3-img/rinda.webp" alt="VIRTE iekārtas rindā pirms piegādes" class="rinda" style="display:block;width:100%;height:400px;object-fit:cover">
 <div style="position:absolute;left:0;right:0;top:0;height:35%;background:linear-gradient(var(--bg),var(--bg0))"></div>
 <div style="position:absolute;left:0;right:0;bottom:0;height:35%;background:linear-gradient(var(--bg0),var(--bg))"></div>
 </div>
@@ -157,7 +160,19 @@ details summary::-webkit-details-marker{display:none}
 
 
 
-<section id="faq" class="pad" style="padding:128px 64px 0">
+<section id="atsauksme" class="pad sec" style="padding:80px 64px 0">
+<h2 style="margin:0;text-align:center;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:36px;line-height:42px;letter-spacing:-0.02em">Ko saka klienti</h2>
+<figure class="ats" style="position:relative;margin:28px auto 0;max-width:760px;box-sizing:border-box;display:flex;align-items:center;gap:32px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:24px">
+<span class="ats-tag" style="position:absolute;left:30px;top:30px;background:rgba(6,8,11,0.78);color:#e5e9ee;font-size:14px;line-height:20px;padding:3px 12px;border-radius:999px">Paraugs</span>
+<img class="ats-img" loading="lazy" src="v3-img/atsauksme.webp" alt="Uzstādīta iekārta pagalmā: redzami tikai melnie vāki un ventilācijas caurule" width="800" height="860" style="display:block;flex:none;width:240px;height:240px;object-fit:cover;object-position:50% 100%;border-radius:12px">
+<div class="ats-tx" style="flex:1;min-width:0;padding-right:20px">
+<blockquote style="margin: 0; font-family: 'Inter Tight',sans-serif; font-weight: 600; font-size: 26px; line-height: 34px; letter-spacing: -0.01em; text-align: center">„Pēc uzstādīšanas smaka no kanalizācijas pazuda.”</blockquote>
+<figcaption style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; line-height: 22px; color: var(--muted); text-align: center"><strong style="display:block;font-weight:600;color:var(--ink)">Mārtiņš Konošonoks</strong>BioVRT-3N</figcaption>
+</div>
+</figure>
+</section>
+
+<section id="faq" class="pad sec" style="padding:80px 64px 0">
 <h2 style="margin:0 auto;text-align:center;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:36px;line-height:42px;letter-spacing:-0.02em">Jautājumi</h2>
 <div style="max-width:820px;margin:40px auto 0;border-top:1px solid var(--line)">
 <sc-for list="{{faq}}" as="q" hint-placeholder-count="4">
@@ -169,8 +184,8 @@ details summary::-webkit-details-marker{display:none}
 </div>
 </section>
 
-<section id="forma" class="pad" style="padding:128px 64px 96px">
-<div class="form-card" style="display:flex;flex-direction:column;align-items:center;gap:28px;max-width:696px;box-sizing:border-box;margin:0 auto;background:var(--surface);border-radius:24px;padding:56px;text-align:center">
+<section id="forma" class="pad sec" style="padding:80px 64px 72px">
+<div class="form-card" style="display:flex;flex-direction:column;align-items:center;gap:28px;max-width:696px;box-sizing:border-box;margin:0 auto;background:var(--surface);border-radius:24px;padding:40px;text-align:center">
 <h2 style="margin:0;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:36px;line-height:42px;letter-spacing:-0.02em">Rezervējiet komplektu par 2026. gada cenu</h2>
 <button class="btn-p" onClick="{{openForm}}" style="font:inherit;font-weight:600;font-size:16px;color:#ffffff;background:#2563eb;border:0;border-radius:999px;padding:18px 32px;cursor:pointer">Sākt rezervāciju</button>
 </div>
@@ -209,7 +224,7 @@ details summary::-webkit-details-marker{display:none}
 <div style="height:3px;background:var(--surface2);border-radius:3px;margin-right:40px"><div style="{{barStyle}}"></div></div>
 <p style="margin:16px 0 0;font-size:13px;color:var(--muted);text-align:center">{{stepLabel}}</p>
 <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
-<h2 style="margin:8px 0 0;text-align:center;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:26px;line-height:32px">Paldies! Komplekts rezervēts.</h2>
+<h2 style="margin:8px 0 0;text-align:center;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:26px;line-height:32px">Paldies! Pieteikums saņemts.</h2>
 <p style="margin:10px 0 0;text-align:center;color:var(--ink2)">Piezvanīsim darba dienas laikā un sagatavosim līgumu par 2026. gada cenu.</p>
 <button onClick="{{closeForm}}" style="display:block;width:100%;margin-top:24px;font:inherit;font-weight:600;color:var(--ink);background:none;border:1px solid var(--line2);border-radius:999px;padding:14px;cursor:pointer">Aizvērt</button>
 </sc-if>
@@ -330,8 +345,9 @@ class Component extends DCLogic {
     if (!window.VIRTE_THANKS || this._armed) return;
     this._armed = true;
     try { if (sessionStorage.getItem('virte-offer')) return; } catch (e) {}
-    setTimeout(() => this.openOffer(), 15000);
-    window.addEventListener('scroll', () => { if (window.scrollY > (document.body.scrollHeight - window.innerHeight) * 0.45) this.openOffer(); }, { passive: true });
+    // Pēc 5 s; ja ekrānā ir komplekti vai forma, pagaida, līdz cilvēks tiem patin garām
+    const busy = () => ["kartes", "forma"].some((id) => { const el = document.getElementById(id); if (!el) return false; const r = el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; });
+    setTimeout(() => { const t = setInterval(() => { if (this._offered || this.state.offer) { clearInterval(t); return; } if (!busy()) { clearInterval(t); this.openOffer(); } }, 700); }, 4300);
   }
   openModal(e, kit) {
     this._offered = true;
@@ -409,8 +425,8 @@ class Component extends DCLogic {
       hint: tried && !telOk ? 'Pārbaudiet numuru. Tam jābūt 8 cipariem, piemēram, 29 123 456.' : tried && !ok ? 'Atzīmējiet piekrišanu, lai varam piezvanīt.' : 'Tas vēl nav pasūtījums.',
       errColor: tried && !ok ? 'var(--err)' : 'var(--muted)',
       kits: [
-        { name: 'BioVRT-3N komplekts', short: 'BioVRT-3N', people: '2–4 cilvēkiem', price: '2 600 €', alt: 'BioVRT-3N iekārta', img: 'v3-img/t2.webp', imgL: 'v3-img/t2-light.webp', open: (e) => this.openModal(e, 'BioVRT-3N · 2 600 €') },
-        { name: 'BioVRT-5N komplekts', short: 'BioVRT-5N', people: '4–6 cilvēkiem', price: '3 090 €', alt: 'BioVRT-5N iekārta', img: 'v3-img/t3.webp', imgL: 'v3-img/t3-light.webp', open: (e) => this.openModal(e, 'BioVRT-5N · 3 090 €') }
+        { name: 'BioVRT-3N komplekts', short: 'BioVRT-3N', people: '2–4 cilvēkiem', size: 'Platums 1,27 m, augstums 2 m, attīra līdz 600 l dienā', price: '2 600 €', alt: 'BioVRT-3N iekārta', img: 'v3-img/t2.webp', imgL: 'v3-img/t2-light.webp', open: (e) => this.openModal(e, 'BioVRT-3N · 2 600 €') },
+        { name: 'BioVRT-5N komplekts', short: 'BioVRT-5N', people: '4–6 cilvēkiem', size: 'Platums 1,5 m, augstums 2 m, attīra līdz 1000 l dienā', price: '3 090 €', alt: 'BioVRT-5N iekārta', img: 'v3-img/t3.webp', imgL: 'v3-img/t3-light.webp', open: (e) => this.openModal(e, 'BioVRT-5N · 3 090 €') }
       ],
       facts: [
         { t: 'Ūdens izplūst tīrs un bez smakas', ic: "display:block;flex:none;width:28px;height:28px;background:#2563eb;-webkit-mask:url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%202.7s6%206.3%206%2010.8a6%206%200%200%201-12%200C6%209%2012%202.7%2012%202.7z%27%2F%3E%3Cpath%20d%3D%27M9.5%2014.5a2.5%202.5%200%200%200%202.5%202.5%27%2F%3E%3C%2Fsvg%3E) center/contain no-repeat;mask:url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%202.7s6%206.3%206%2010.8a6%206%200%200%201-12%200C6%209%2012%202.7%2012%202.7z%27%2F%3E%3Cpath%20d%3D%27M9.5%2014.5a2.5%202.5%200%200%200%202.5%202.5%27%2F%3E%3C%2Fsvg%3E) center/contain no-repeat", d: 'Attīra notekūdeņus līdz 95%. Attīrīto ūdeni var izmantot kā tehnisko ūdeni.' },
