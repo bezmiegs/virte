@@ -271,7 +271,7 @@ details summary::-webkit-details-marker{display:none}
 </sc-if>
 <sc-if value="{{isPhone}}" hint-placeholder-val="{{ false }}">
 <label style="display:block;margin-top:24px;font-size:14px;color:var(--ink2)">Tālrunis<input type="tel" inputmode="tel" placeholder="29 123 456" autocomplete="tel" value="{{phone}}" onInput="{{setPhone}}" style="display:block;width:100%;margin-top:6px;box-sizing:border-box;font:inherit;font-size:16px;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px"></label>
-<label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13px;line-height:19px;color:var(--ink2)"><input type="checkbox" checked="{{agree}}" onChange="{{toggleAgree}}" style="margin-top:2px;width:18px;height:18px;accent-color:#2563eb"><span>Piekrītu, ka SIA "VIRTE Tehnoloģijas" apstrādā manus datus, lai sazinātos par piedāvājumu. <a href="https://regginlacis.github.io/virte-preview/privacy.html" target="_blank" rel="noopener">Privātuma politika</a></span></label>
+<p style="margin:14px 0 0;font-size:13px;line-height:19px;color:var(--ink2);text-align:center;text-wrap:balance">Nosūtot pieteikumu, jūs piekrītat <a href="https://regginlacis.github.io/virte-preview/privacy.html" target="_blank" rel="noopener">privātuma politikai</a>.</p>
 <button class="btn-p" onClick="{{submit}}" style="display:block;width:100%;margin-top:16px;font:inherit;font-weight:600;color:#ffffff;background:#2563eb;border:0;border-radius:999px;padding:15px;cursor:pointer">Rezervēt komplektu</button>
 <p role="alert" style="margin:10px 0 0;text-align:center;font-size:13px;color:{{errColor}}">{{hint}}</p>
 </sc-if>
@@ -337,7 +337,7 @@ window.__dcStart=function(C){comp=new C({});render();if(comp.componentDidMount)c
 <script>window.VIRTE_THANKS='paldies.html';</script>
 <script>
 class Component extends DCLogic {
-  constructor(p){ super(p); let lt = false; try { lt = localStorage.getItem('virte-theme') === 'light'; } catch (e) {} this.state = { light: lt, sent: false, open: false, st: 0, ans: {}, name: '', phone: '', agree: false, tried: false, pre: '' }; }
+  constructor(p){ super(p); let lt = false; try { lt = localStorage.getItem('virte-theme') === 'light'; } catch (e) {} this.state = { light: lt, sent: false, open: false, st: 0, ans: {}, name: '', phone: '', tried: false, pre: '' }; }
   trap(close) {
     document.body.style.overflow = 'hidden';
     if (this._key) document.removeEventListener('keydown', this._key);
@@ -406,7 +406,7 @@ class Component extends DCLogic {
     const go = (n) => { this.setState({ st: n, tried: false }); this.focusStep(); };
     const isTel = () => { const t = this.state.phone.replace(/[\s().-]/g, ''); return /^(\+?371)?[26]\d{7}$/.test(t) || /^\+(?!371)\d{8,15}$/.test(t); };
     const isNamed = () => /\p{L}{2,}/u.test(this.state.name);
-    const isOk = () => isTel() && this.state.agree;
+    const isOk = () => isTel();
     const telOk = isTel(), nameOk = isNamed(), ok = isOk();
     const tried = this.state.tried;
     const SP = [
@@ -440,15 +440,14 @@ class Component extends DCLogic {
       stepLabel: done ? 'Gatavs' : (st + 1) + ' no ' + N,
       q: fq, isChoice: !!fq.o, isName: fq.k === 'name', isPhone: fq.k === 'phone', canBack: st > 0,
       opts: (fq.o || []).map(l => ({ label: l, pick: () => { this.setState({ ans: { ...this.state.ans, [fq.k]: l } }); go(st + 1); } })),
-      name: this.state.name, phone: this.state.phone, agree: this.state.agree,
+      name: this.state.name, phone: this.state.phone,
       setName: (e) => this.setState({ name: e.target.value }),
       setPhone: (e) => this.setState({ phone: e.target.value }),
-      toggleAgree: (e) => this.setState({ agree: e.target.checked }),
       next: () => isNamed() ? go(st + 1) : this.setState({ tried: true }),
       nameErr: tried && !nameOk ? 'Ierakstiet savu vārdu.' : '',
       back: () => go(st - 1),
       submit: () => { if (!isOk()) return this.setState({ tried: true }); if (window.VIRTE_THANKS) { location.href = window.VIRTE_THANKS; return; } this.setState({ sent: true }); },
-      hint: tried && !telOk ? 'Pārbaudiet numuru. Tam jābūt 8 cipariem, piemēram, 29 123 456.' : tried && !ok ? 'Atzīmējiet piekrišanu, lai varam piezvanīt.' : 'Tas vēl nav pasūtījums.',
+      hint: tried && !telOk ? 'Pārbaudiet numuru. Tam jābūt 8 cipariem, piemēram, 29 123 456.' : 'Tas vēl nav pasūtījums.',
       errColor: tried && !ok ? 'var(--err)' : 'var(--muted)',
       kits: [
         { name: 'BioVRT-3N komplekts', short: 'BioVRT-3N', people: '2–4 cilvēkiem', size: 'Platums 1,27 m, augstums 2 m, attīra līdz 600 l dienā', price: '2 600 €', alt: 'BioVRT-3N iekārta', img: 'v3-img/t2.webp', imgL: 'v3-img/t2-light.webp', open: (e) => this.openModal(e, 'BioVRT-3N · 2 600 €') },
